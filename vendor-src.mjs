@@ -40,6 +40,7 @@ globalThis.pdfjsWorker = worker; // run on the main thread: file:// pages cannot
 globalThis.openPdf = data => pdfjs.getDocument({
   data, BinaryDataFactory, useWorkerFetch: false, isEvalSupported: false,
   wasmUrl: 'x/', standardFontDataUrl: 'x/',
+  verbosity: 0, // errors only: running without a worker is on purpose, and Chrome lists the warning as an extension error
 }).promise;
 globalThis.PDFLib = PDFLib;
 globalThis.renderDocx = renderAsync;

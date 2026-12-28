@@ -17,9 +17,9 @@ Fill in PDFs, Word files and images in **your own handwriting**. Take one photo 
 
 ## Use it
 
-**As a Chrome extension:**
+**As a Chrome extension** (the same zip works on Mac, Windows, Linux and Chromebook):
 
-1. Download `handwriter-extension.zip` from [Releases](../../releases) and unzip it.
+1. Download `handwriter-extension.zip` from [Releases](../../releases) and unzip it (on a Mac, double-click it). Keep the folder somewhere permanent: Chrome runs the extension from there.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Click the Handwriter icon in the toolbar. If you can't see it, click the puzzle piece and pin it.
