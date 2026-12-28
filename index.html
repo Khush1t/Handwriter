@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handwriter</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M3 20c3-1 4-8 7-8s0 6 3 6 3-4 5-4 1 3 3 3"/><path d="M13 9l6-6 2 2-6 6-3 1z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 14c1-4 2-4 2-1s2 1 2-1 2-1 2 1 2 0 4-2"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a5 5 0 0 0-5 5v2"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z"/><path d="M13 20h7"/></symbol>
+    <symbol id="i-letters" viewBox="0 0 24 24"><path d="M3 18L8 5l5 13M4.800 13.500h6.400"/><circle cx="18" cy="15" r="3"/><path d="M21 11.500V18"/></symbol>
+    <symbol id="i-pages" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="14" rx="1.500"/><path d="M8 21h10a2 2 0 0 0 2-2V8"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.500 10A8 8 0 1 1 4 14"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M20 5v5h-5"/><path d="M19.500 10A8 8 0 1 0 20 14"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+  </defs>
+</svg>
+
+<!-- Start screen -->
+<section id="start" class="app">
+  <div class="pitch">
+    <p class="logo"><svg><use href="#i-pen"/></svg>Handwriter</p>
+    <h1>Fill in any document in <span class="own" id="own"><span>your own handwriting</span></span></h1>
+    <p class="lead">Open a form, type what it should say, and drop it on the page as if you had picked up a pen.</p>
+    <button class="main big" id="cardDoc"><svg><use href="#i-file"/></svg>Open a document</button>
+    <p class="hint">PDF, Word or image. You can also drop it anywhere on this window.</p>
+    <div class="also">
+      <button id="cardHand"><svg><use href="#i-photo"/></svg><span><b id="cardHandT"></b><small id="cardHandS"></small></span></button>
+      <button id="blank"><svg><use href="#i-plus"/></svg><span><b>Start with a blank page</b><small>A plain A4 sheet for notes or letters.</small></span></button>
+    </div>
+    <p class="hint">Everything stays on this computer.</p>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="form">
+      <h2>Payment receipt</h2>
+      <dl>
+        <dt>Date</dt><dd data-write="date"></dd>
+        <dt>Amount in words</dt><dd data-write="Thirty three thousand"></dd>
+        <dt></dt><dd data-write="three hundred only"></dd>
+        <dt>Amount</dt><dd data-write="₹ 33,300/-"></dd>
+        <dt>Paid in full</dt><dd data-write="✓ Yes, thank you!"></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Editor -->
+<div id="editor" class="app">
+  <nav id="rail" role="tablist" aria-label="Tools" aria-orientation="vertical">
+    <svg class="mark" aria-hidden="true"><use href="#i-pen"/></svg>
+    <button role="tab" id="tabWrite" aria-controls="write" aria-selected="true"><svg><use href="#i-text"/></svg>Write</button>
+    <button role="tab" id="tabHand" aria-controls="hand" aria-selected="false" tabindex="-1"><svg><use href="#i-letters"/></svg>Letters</button>
+    <button role="tab" id="tabPages" aria-controls="pagesPanel" aria-selected="false" tabindex="-1"><svg><use href="#i-pages"/></svg>Pages</button>
+  </nav>
+
+  <header>
+    <button id="open" class="docbtn" title="Open another document"><svg><use href="#i-file"/></svg><span id="docName"></span><small>Change</small></button>
+    <div class="group">
+      <button class="ico" id="undo" aria-label="Undo" title="Undo (Cmd Z)" disabled><svg><use href="#i-undo"/></svg></button>
+      <button class="ico" id="redo" aria-label="Redo" title="Redo (Shift Cmd Z)" disabled><svg><use href="#i-redo"/></svg></button>
+    </div>
+    <button id="save" class="main"><svg><use href="#i-down"/></svg>Download PDF</button>
+  </header>
+
+  <aside>
+    <section id="write" role="tabpanel" aria-labelledby="tabWrite">
+      <div class="between"><h2><label for="text" id="textL">What should it say?</label></h2><button class="link" id="done" hidden><svg><use href="#i-plus"/></svg>New text</button></div>
+      <div class="compose">
+        <textarea id="text" rows="3" placeholder="Type here"></textarea>
+        <div class="quick" aria-label="Quick inserts"><button data-ins="date">Today’s date</button><button data-ins="✓" aria-label="Insert a tick">✓</button><button data-ins="✗" aria-label="Insert a cross">✗</button><button data-ins="₹" aria-label="Insert a rupee sign">₹</button></div>
+      </div>
+      <div id="missing" role="status" hidden></div>
+
+      <div id="previewBox">
+        <div id="preview" tabindex="-1"></div>
+        <div class="row"><button class="main grow" id="place">Place on page</button><button id="again" title="Write it again, slightly differently"><svg><use href="#i-again"/></svg>Rewrite</button></div>
+        <p class="hint" id="dragHint">Or drag the writing straight onto the page.</p>
+      </div>
+
+      <hr>
+      <h2 id="handL">Handwriting</h2>
+      <div class="picks hands"><div role="radiogroup" aria-labelledby="handL" data-field="hand"></div><button class="new-hand"><i><svg><use href="#i-plus"/></svg></i><span>Add new</span></button></div>
+      <h2 id="joinL">Letters</h2>
+      <div class="picks pair" id="joins" role="radiogroup" aria-labelledby="joinL" data-field="join">
+        <button role="radio" data-v="0"><i></i>Separate</button><button role="radio" data-v="1"><i></i>Joined (cursive)</button>
+      </div>
+      <h2 id="styleL">Writing style</h2>
+      <div class="picks" id="styles" role="radiogroup" aria-labelledby="styleL" data-field="wobble">
+        <button role="radio" data-v="0.4"><i></i>Neat</button><button role="radio" data-v="1"><i></i>Natural</button><button role="radio" data-v="1.9"><i></i>Hurried</button>
+      </div>
+      <h2 id="penL">Pen</h2>
+      <div class="picks" id="pens" role="radiogroup" aria-labelledby="penL" data-field="pen">
+        <button role="radio" data-v="ball"><i></i>Ballpoint</button><button role="radio" data-v="gel"><i></i>Gel pen</button><button role="radio" data-v="fountain"><i></i>Fountain pen</button><button role="radio" data-v="felt"><i></i>Felt tip</button><button role="radio" data-v="brush"><i></i>Brush pen</button><button role="radio" data-v="pencil"><i></i>Pencil</button>
+      </div>
+      <h2 id="tipL">Thickness</h2>
+      <div class="picks" id="tips" role="radiogroup" aria-labelledby="tipL" data-field="tip">
+        <button role="radio" data-v="-0.8"><i></i>Fine</button><button role="radio" data-v="0"><i></i>Medium</button><button role="radio" data-v="0.9"><i></i>Bold</button>
+      </div>
+      <h2 id="inkL">Ink</h2>
+      <div class="row inks" role="radiogroup" aria-labelledby="inkL" data-field="color">
+        <button role="radio" data-v="#1d2f8a" style="--c:#1d2f8a" aria-label="Blue" title="Blue"></button><button role="radio" data-v="#1b1c22" style="--c:#1b1c22" aria-label="Black" title="Black"></button><button role="radio" data-v="#a3231f" style="--c:#a3231f" aria-label="Red" title="Red"></button><button role="radio" data-v="#1c6b45" style="--c:#1c6b45" aria-label="Green" title="Green"></button>
+        <button role="radio" data-v="#4b4d55" style="--c:#4b4d55" aria-label="Pencil grey" title="Pencil grey"></button>
+        <label class="any" title="Any colour"><input id="color" type="color" aria-label="Any other colour"></label>
+      </div>
+      <h2><label for="size">Size</label><output id="sizeO"></output></h2>
+      <input id="size" type="range" min="6" max="90" step=".5">
+      <div id="gapBox" hidden>
+        <h2><label for="gap">Line spacing</label><output id="gapO"></output></h2>
+        <input id="gap" type="range" min="2" max="6" step=".1">
+      </div>
+    </section>
+
+    <section id="hand" role="tabpanel" aria-labelledby="tabHand" hidden>
+      <h2 id="handsL">Handwritings</h2>
+      <div id="handsBox" hidden>
+        <div class="picks hands"><div role="radiogroup" aria-labelledby="handsL" data-field="hand"></div><button class="new-hand"><i><svg><use href="#i-plus"/></svg></i><span>Add new</span></button></div>
+        <label for="rename" class="field">Name<input type="text" id="rename" maxlength="30" autocomplete="off"></label>
+      </div>
+      <div id="specimen" hidden></div>
+      <p id="libHint"></p>
+      <div id="legend" class="legend" hidden><span><i></i><b id="nReal"></b> real letters</span><span><i class="made"></i><b id="nMade"></b> made to match</span></div>
+      <div class="row"><button class="main grow" id="addPhoto"><svg><use href="#i-photo"/></svg>Add a photo</button><button id="remake" title="Draw the made-to-match letters again" hidden><svg><use href="#i-again"/></svg>Remake</button></div>
+      <details id="sheet"><summary>What to write on paper</summary>
+        <pre id="sheetText"></pre>
+        <p class="hint">Write it once on plain white paper, leaving clear gaps between words. Writing it twice gives more natural results.</p>
+      </details>
+      <div id="letters"></div>
+      <button class="link danger" id="wipe">Delete this handwriting</button>
+    </section>
+
+    <section id="pagesPanel" role="tabpanel" aria-labelledby="tabPages" hidden>
+      <h2>Pages</h2>
+      <div id="thumbs"></div>
+    </section>
+  </aside>
+
+  <div class="desk">
+    <main id="main" tabindex="-1">
+      <div id="pages"></div>
+      <div id="bar" role="toolbar" aria-label="Selected text" hidden>
+        <button class="ico" data-a="smaller" aria-label="Smaller" title="Smaller"><svg><use href="#i-minus"/></svg></button><output id="barSize"></output><button class="ico" data-a="bigger" aria-label="Bigger" title="Bigger"><svg><use href="#i-plus"/></svg></button><i></i>
+        <button class="ico" data-a="left" aria-label="Tilt left" title="Tilt left"><svg><use href="#i-left"/></svg></button><button class="ico" data-a="right" aria-label="Tilt right" title="Tilt right"><svg><use href="#i-right"/></svg></button><i></i>
+        <button data-a="again" title="Write it again, slightly differently"><svg><use href="#i-again"/></svg>Rewrite</button>
+        <button class="ico" data-a="move" aria-label="Click a new spot" title="Click a new spot"><svg><use href="#i-move"/></svg></button><button class="ico" data-a="copy" aria-label="Duplicate" title="Duplicate"><svg><use href="#i-copy"/></svg></button><button class="ico" data-a="delete" aria-label="Delete" title="Delete"><svg><use href="#i-trash"/></svg></button>
+      </div>
+    </main>
+    <div class="view">
+      <button id="pageNo" title="Show all pages"></button><i></i>
+      <button class="ico" id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+      <button id="zoomFit" title="Fit page to window">100%</button>
+      <button class="ico" id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<dialog id="photoDlg" aria-labelledby="pt">
+  <ol class="steps"><li>Read the photo</li><li>Check the letters</li></ol>
+  <div id="step1">
+    <h2 id="pt">Add handwriting</h2>
+    <div class="two">
+      <div><canvas id="photo"></canvas><p class="hint">Only the bright area is read. Drag on the photo to change it. <button class="link" id="whole">Use whole photo</button></p></div>
+      <div>
+        <div id="saveToBox" class="field"><label for="saveTo">Save these letters to</label><select id="saveTo"></select></div>
+        <div id="nameBox" class="field"><label for="handName">Name this handwriting</label><input type="text" id="handName" maxlength="30" autocomplete="off" placeholder="For example: Mine, neat"></div>
+        <label for="says">Type exactly what the photo says</label>
+        <textarea id="says" rows="6" spellcheck="false"></textarea>
+        <p class="hint">Start a new line where the photo does.</p>
+        <button id="useSheet">I wrote the suggested text</button>
+        <p class="err" id="readErr" role="alert"></p>
+      </div>
+    </div>
+    <footer><button data-close>Cancel</button><button class="main" id="read">Find my letters</button></footer>
+  </div>
+  <div id="step2" hidden>
+    <h2>Check the letters</h2>
+    <p>Each letter should have its own colour. If one is cut wrong, drag the line beside it. Letters the photo does not have will be made to match these.</p>
+    <div id="review"></div>
+    <footer><button id="back">Back</button><button class="main" id="keep">Save letters</button></footer>
+  </div>
+</dialog>
+
+<dialog id="letterDlg" aria-labelledby="lt">
+  <h2 id="lt"></h2>
+  <p id="varsT" class="hint"></p><div id="vars"></div>
+  <p class="hint">Draw it with the mouse, trackpad or a stylus. Letters stand on the lower line; small ones reach the upper line.</p>
+  <canvas id="pad" width="600" height="600"></canvas>
+  <footer><button data-close>Close</button><button id="padClear">Clear</button><button class="main" id="padSave">Save letter</button></footer>
+</dialog>
+
+<div id="dropping" aria-hidden="true">Drop to open</div>
+<input type="file" id="docFile" accept=".pdf,.docx,image/*" hidden>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<div class="toast" id="toast" role="status" popover="manual"></div>
+<script src="vendor.js"></script>
+<script src="forms.js"></script>
+<script src="hand.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

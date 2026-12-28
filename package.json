@@ -1,0 +1,16 @@
+{
+  "name": "handwriter",
+  "private": true,
+  "scripts": {
+    "build": "esbuild vendor-src.mjs --bundle --minify --format=iife --platform=browser --outfile=vendor.js --loader:.wasm=binary --loader:.pfb=binary --loader:.ttf=binary --log-override:empty-import-meta=silent",
+    "extension": "node extension/build.mjs",
+    "test": "node test.js"
+  },
+  "devDependencies": {
+    "docx-preview": "^0.4.1",
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
