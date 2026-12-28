@@ -17,6 +17,8 @@ Fill in PDFs, Word files and images in **your own handwriting**. Take one photo 
 
 ## Use it
 
+**In your browser, nothing to install:** open **[khush1t.github.io/Handwriter](https://khush1t.github.io/Handwriter/)**. Your documents and photos still stay on your computer.
+
 **As a Chrome extension** (the same zip works on Mac, Windows, Linux and Chromebook):
 
 1. Download `handwriter-extension.zip` from [Releases](../../releases) and unzip it (on a Mac, double-click it). Keep the folder somewhere permanent: Chrome runs the extension from there.
@@ -24,7 +26,7 @@ Fill in PDFs, Word files and images in **your own handwriting**. Take one photo 
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Click the Handwriter icon in the toolbar. If you can't see it, click the puzzle piece and pin it.
 
-**Without installing anything:** download this project and double-click `index.html`.
+**Offline, without the extension:** download this project and double-click `index.html`.
 
 ### Tips for the photo
 
@@ -35,7 +37,7 @@ Fill in PDFs, Word files and images in **your own handwriting**. Take one photo 
 ## Good to know
 
 - Word files are shown approximately. For an exact copy, save the file as a PDF first.
-- Handwriting is saved in the browser you added it in, so the extension and the double-click version each keep their own.
+- Handwriting is saved in the browser you added it in, so the website, the extension and the double-click version each keep their own.
 - Only use handwriting that is yours, or that you have permission to use.
 
 ## Build
